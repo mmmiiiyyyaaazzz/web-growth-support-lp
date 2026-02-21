@@ -1,0 +1,1783 @@
+/* =========================
+   LP 基準幅
+========================= */
+
+:root{
+  --lp-wide:1280px;
+  --lp-narrow:880px;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+
+/* =====================================================
+   Reset
+===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* =====================================================
+   Base
+===================================================== */
+body {
+  font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #222;
+  background: #fff;
+  line-height: 1.75;
+  letter-spacing: 0.02em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =====================================================
+   Layout
+===================================================== 
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}*/
+
+section {
+  padding: 120px 0;
+}
+
+/* =====================================================
+   Section Title
+===================================================== */
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 40px;
+}
+
+/* =====================================================
+   Text
+===================================================== */
+.text {
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+/* =====================================================
+   Fade Animation
+===================================================== */
+.js-fade {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js-fade.is-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================================================
+   FV（コーラル・動き前提・完成版）
+===================================================== */
+
+
+.fv {
+  min-height: 100vh;
+  padding: 100px 0;
+  overflow: hidden;
+  position: relative;
+
+  /* ▼ 背景色は残す（保険） */
+  background-color: #f7f7f5;
+
+  /* ▼ 背景イラスト */
+  background-image: url("../img/header.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+
+.fv-inner {
+  position: relative;
+  z-index: 1;
+  padding-left:40px;
+}
+
+
+/* =====================
+   FV Catch（本体）
+===================== */
+.fv-catch{
+  font-size:80px;
+  font-weight:800;
+  line-height:1.0;
+  color:#fff;
+  display:block;
+  max-width:740px;
+  white-space:nowrap;
+  margin-block-start:0;
+  margin-block-end:0;
+  margin-top:4px;
+}
+
+.fv-catch span {
+  background: #ff6f61;
+  /*box-shadow: 10px 10px 0 rgba(0,0,0,0.18);*/
+
+  padding: 6px 18px;
+  display: inline-block;
+  margin-bottom: 14px;
+  border-bottom: 2px solid rgba(0,0,0,.12);
+}
+.fv-catch span:first-child{
+  background:#ff6f61;
+  font-size:56px;          /* ← 少し小さく */
+  font-weight:700;
+  opacity:0.85;            /* ← 少しだけ引く */
+  transform:translateX(6px);
+}
+.fv-catch span:last-child{
+  background:#ff6f61;
+  font-size:92px;          /* ← 主役サイズ */
+  font-weight:900;
+
+  padding:10px 10px;
+
+  /*box-shadow: 14px 14px 0 rgba(0,0,0,0.12);*/
+    transform:translateX(-18px);
+    border-bottom: 2px solid rgba(0,0,0,.12);
+}
+.catch-second{
+  font-weight:900;
+  letter-spacing:-0.02em;
+}
+
+
+
+/* =========================
+   FV dashboard（最終整理版）
+========================= */
+.fv-dashboard{
+  width:min(1600px,96vw);   /* 画面広めLP対応 */
+  margin:0 auto;
+
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:60px;                  /* ← 丸リスト大きいので広げる */
+
+  align-items:center;
+
+  padding-left:0;            /* ← 今のレイアウトなら不要 */
+  padding-right:0;
+}
+
+/* 超ワイド時だけ余白調整 */
+@media (min-width:1600px){
+  .fv-dashboard{
+    width:min(1700px,94vw);
+  }
+}
+
+
+/* =========================
+   FV LPレイアウト（ガチ版）
+========================= */
+
+/* ---------- テキスト ---------- */
+.fv-label {
+  font-size: 22px;          /* ← 読めるサイズに上げる */
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #7a6f66;
+  margin-bottom: 0;  
+  margin-top: 18px;   /* ← h1に寄せる */
+}
+
+
+
+.fv-sub {
+  color: #555a5f;
+  font-size: 30px;      /* 18 → 20 */
+  font-weight: 700;
+  line-height: 1.9;
+  margin-bottom: 0; /* 少しだけ間を取る */
+  max-width: 640px;    /* 読み幅を制御 */
+  margin-top:22px;
+}
+
+
+.fv-sub .accent{
+  color:#ff6f61;
+  font-weight:800;
+  font-size: 34px;
+}
+
+
+.fv-points{
+  display:flex;
+  gap:46px;
+  flex-wrap:wrap;
+  margin-top:24px;
+}
+
+.fv-points li{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  box-shadow:0 12px 28px rgba(0,0,0,0.08),   /* 外側の影 */
+    inset 0 0 0 1px rgba(255,255,255,0.55); /* 月の輪郭っぽい縁 */
+  background:
+  radial-gradient(
+    circle at 70% 80%,
+    rgba(255,255,255,0.25),
+    rgba(255,255,255,0) 40%
+  ),
+  linear-gradient(
+    135deg,
+    #f2f3f5 0%,
+    #f6f5ef 35%,
+    #ffe066 75%,
+    #ffd84d 100%
+  );
+}
+
+/* 上の小さい文字 */
+.fv-points .small{
+  font-size:24px;
+  font-weight:600;
+  line-height:1.2;
+  color:#4a4a4a;
+}
+
+/* 下の強調 */
+.fv-points .big{
+  font-size:44px;
+  font-weight:800;
+  margin-top:2px;
+  color:#596166;
+}
+
+
+
+/* =========================
+   FV visuals（最終完成版）
+========================= */
+
+.fv-visuals {
+  position: relative;
+  width: 720px;
+  height: 580px;
+  margin-left: auto;
+}
+
+/* ---------- メイン画像（主役・写真感を落とす） ---------- */
+.img-main {
+  position: absolute;
+  top: 40px;          /* 少し下げて安定 */
+  right: -10px;
+  width: 620px;
+  z-index: 1;
+}
+
+.img-main img {
+  display: block;
+  width: 100%;
+  border-radius: 0;   /* ← 角丸なし */
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+  transform: scale(0.96);
+}
+
+/* ---------- サブ画像（素材・切り抜き） ---------- */
+.img-sub.img-work {
+  position: absolute;
+  left: -40px;
+  bottom: -60px;
+  width: 380px;
+  height: 250px;      /* トリミング枠 */
+  overflow: hidden;
+  z-index: 3;
+}
+
+.img-sub.img-work img {
+  width: 120%;
+  transform: translateX(-10%);
+  border-radius: 0;   /* ← 角丸なし */
+  box-shadow: 0 4px 10px rgba(0,0,0,.06);
+
+}
+
+
+
+/* =========================
+   FV layout override（LP用）
+========================= */
+
+
+/* 初期状態 */
+.fv-visuals {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: all 0.9s ease;
+}
+
+/* 表示時 */
+.fv.is-show .fv-visuals {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* ---------- FV メイン画像：フレーム ---------- */
+.fv-image-frame{
+  padding:8px;
+  background:#fff;
+}
+
+
+/* 中の画像は純粋なサイズ管理だけ */
+.fv-image-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0; /* FVは角丸なし */
+}
+
+.fv-image-frame--sub{
+  padding:10px;
+  background:#fff;
+  border:none;
+}
+
+/* サブ画像の親：切らない */
+.img-sub.img-work {
+  overflow: visible; /* ← ここ重要 */
+}
+
+/* サブ用フレームで切る */
+.fv-image-frame--sub {
+  overflow: hidden;
+}
+.img-sub.img-work img {
+  width: 100%;           /* ← 120% をやめる */
+  transform: none;       /* ← translateX を解除 */
+  display: block;
+
+}
+
+
+.fv-main{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.fv-label,
+.fv-sub {
+  margin-left:0;   /* ← 全員リセット */
+}
+
+
+
+/* =====================================================
+   Lists
+===================================================== */
+ul,
+ol {
+  padding-left: 1.2em;
+}
+
+li {
+  margin-bottom: 12px;
+}
+
+/* =====================================================
+   Problem / Feature / Service
+===================================================== */
+.problem-list,
+.service-list {
+  margin-top: 24px;
+}
+
+.problem-list li,
+.service-list li {
+  font-size: 16px;
+}
+
+/* =====================================================
+   Flow
+===================================================== */
+.flow-list {
+  margin-top: 32px;
+}
+
+.flow-list li {
+  margin-bottom: 16px;
+}
+
+/* =====================================================
+   FAQ
+===================================================== */
+.faq-list {
+  margin-top: 32px;
+}
+
+.faq-list dt {
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+.faq-list dd {
+  margin-left: 0;
+  margin-top: 8px;
+  color: #555;
+}
+
+/* =====================================================
+   CTA
+===================================================== */
+.cta {
+  background: #f5f7f8;
+  text-align: center;
+}
+
+.cta-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.cta-text {
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 18px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  background: #111;
+  color: #fff;
+  transition: opacity 0.3s ease;
+}
+
+.cta-button:hover {
+  opacity: 0.85;
+}
+
+/* =====================================================
+   Footer
+===================================================== */
+.site-footer {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.site-header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index: 1000;
+  background:rgba(255,255,255,0.9); 
+  backdrop-filter:blur(10px);
+  border-bottom: 1px solid #e9e9e6;
+  transition: box-shadow .35s ease, background .35s ease;
+  transform:translateZ(0); /* ← これ追加 */
+}
+
+
+
+.site-header.is-scrolled{
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+body{
+  padding-top:88px;
+}
+
+
+.header-inner{
+  max-width:1600px;
+  margin:0 auto;
+  padding:24px 80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.site-title{
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:0.06em;
+  color:#111;
+  margin: 0;
+}
+
+.btn{
+  font-size:18px;
+  padding:10px 18px;
+  text-decoration:none;
+}
+
+.btn-outline{
+  color:#7a6f66;
+  border:2px solid #7a6f66;
+}
+.btn-outline:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+.btn-outline:active{
+  background: #f0f0ee;   /* うっすら反応 */
+}
+
+.btn-primary{
+  background:#ff6f61;
+  color:#fff;
+}
+.btn-primary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(0,0,0,0.16);
+}
+.btn-primary:active{
+  background: #e85f53;   /* 少し濃く */
+  border-color: #e85f53;
+}
+
+.header-cta{
+  display:flex;
+  gap:12px;
+}
+
+.btn{
+  font-size:18px;
+  font-weight:600;
+  padding:10px 18px;
+  text-decoration:none;
+  border-radius:10px;                 /* 角丸なしでシャープ */
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:active{
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.btn:focus{
+  outline: none;
+}
+.btn:focus-visible{
+  outline: 2px solid #ff6f61;
+  outline-offset: 3px;
+}
+
+/* =========================
+   Problem（悩み）
+========================= */
+.problem{
+  padding: 110px 0;
+  background: #f7f7f5; /* 今の薄グレー/グレージュに寄せる */
+  border-top:1px solid rgba(0,0,0,0.02);
+}
+
+.problem-inner{
+  max-width:var(--lp-wide);
+  width:92vw;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* 左：イラスト */
+.problem-visual img{
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 520px;
+  border-radius: 10px;
+  margin: 0 auto;
+  filter:contrast(1.03) saturate(0.95);
+}
+.problem-visual {
+  background: rgba(255,255,255,0.35);
+  padding: 20px;
+  width: fit-content;
+  justify-self: center;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.problem-image {
+  box-sizing: border-box;
+}
+
+
+
+/* 右：見出し */
+.problem .section-title{
+  font-size: 40px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 28px;
+}
+
+/* リスト */
+.problem-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.problem-list li{
+  font-size: 20px;
+  line-height: 1.6;
+  color: #111;
+  padding: 14px 16px;
+  border: 1px solid #e9e9e6;
+  border-radius: 6px;
+  background: #fff; /* “面”を作って寂しさを消す */
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.problem-list li:hover{
+  transform: translateY(-2px);
+  box-shadow:0 8px 18px rgba(0,0,0,0.06);
+}
+
+/* 左のマーカー（コーラルは控えめにリンク） */
+.problem-list li::before{
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  background: #ff6f61;
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+
+.problem .section-title{
+  position: relative;
+  padding-left: 18px;
+}
+
+.problem .section-title::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 6px;
+  height: 1.4em;
+  background: #ff6f61; /* FVと同系 */
+  border-radius: 2px;
+}
+/* =========================
+   Problem Bridge（静かな共感版）
+========================= */
+.problem-bridge{
+  width:min(820px,92vw);
+  margin:46px auto 0;
+  text-align:center;
+  letter-spacing:0.02em;
+}
+
+.problem-bridge p{
+  font-size:18px;
+  line-height:2;
+  color:#4a5056;
+  font-weight:400; 
+  margin:0;
+  padding:0;
+}
+
+
+/* ===== fade-up 共通 ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.9s ease-out,
+    transform 0.9s ease-out;
+  will-change: opacity, transform;
+}
+
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 遅延バリエーション */
+.fade-delay-1 {
+  transition-delay: 0.12s;
+}
+
+.fade-delay-2 {
+  transition-delay: 0.24s;
+}
+
+
+/* =========================
+   Reason（理由）
+========================= */
+
+.reason {
+  padding:120px 0;
+  background:#fff;
+  text-align:center;
+}
+
+.reason-title{
+  font-size:44px;
+  line-height:1.4;
+  margin-bottom:22px;
+  font-weight: 800;
+}
+
+
+.reason-lead{
+  color:#555;
+  margin-bottom:60px;
+  font-size: 18px;
+}
+/* =========================
+   reason 図解（PC）
+   ========================= */
+
+.reason .reason-points{
+  max-width: 980px;
+  margin: 42px auto 0;
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* 両端（ネイビーべた塗り） */
+.reason .reason-item{
+  flex: 1;
+  min-height: 84px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:#0f172a;     /* ネイビー */
+  color:#fff;
+  border-radius:14px;
+
+  font-weight:600;
+  letter-spacing:.02em;
+}
+
+/* 中央：内容理解（コーラル主役） */
+.reason .reason-main{
+  background:#ff6f61;
+  color:#fff;
+
+  min-height:104px;       /* 少し大きく */
+  font-size:18px;
+
+  padding:0 12px;
+}
+
+/* 矢印（ネイビーでしっかり存在） */
+.reason .reason-arrow{
+  flex:0 0 auto;
+
+  font-size:22px;
+  font-weight:700;
+  color:#0f172a;
+
+  line-height:1;
+  transform:translateY(1px);
+}
+/* =====================
+   図解テキスト強化
+   ===================== */
+
+.reason .reason-item{
+  font-size:26px;        /* ← 大きく */
+  font-weight:700;
+  letter-spacing:.04em;
+  padding:16px 22px;
+}
+
+/* 中央はさらに主役 */
+.reason .reason-main{
+  font-size:30px;
+}
+
+/* WHYっぽい見せ方（中央寄せ） */
+.reason .reason-item span{
+  display:block;
+  line-height:1;
+}
+
+
+
+.reason-label{
+  display:inline-block;
+  background:#222;
+  color:#fff;
+  font-weight:600;
+  font-size:38px;
+  padding:14px 22px;
+  border-radius:14px;
+  letter-spacing:.12em;
+  position:relative;
+  box-shadow:0 8px 16px rgba(0,0,0,.12);
+}
+
+/* 下に小さい三角（吹き出し感） */
+.reason-label::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-8px;
+  transform:translateX(-50%);
+  border-width:8px 8px 0 8px;
+  border-style:solid;
+  border-color:#222 transparent transparent transparent;
+}
+
+.accent-02 {
+  color: #ff6f61;
+  font-size: 52px;
+  font-weight: 900;
+}
+
+
+
+/* =========================
+   About（サービス概要）
+========================= */
+
+.about {
+  padding: 140px 0;
+  background: #fafaf8;
+}
+
+.about-inner {
+  max-width:var(--lp-wide);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* テキスト側 */
+.about-text .section-title {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.about-text .text {
+  font-size: 20px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  color: #111;
+}
+
+.about-text .text-sub {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 32px;
+}
+
+/* 布石CTA */
+.about-link {
+  display: inline-block;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+
+.about-link:hover {
+  color: #ff6f61;
+}
+
+/* 画像側 */
+
+
+.about-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow:0 8px 20px rgba(0,0,0,.04);
+}
+
+
+/* =========================
+   Feature（選ばれる理由）
+========================= */
+
+.feature {
+  padding: 160px 0;
+  background: #ffffff;
+}
+
+.feature-inner {
+  max-width:var(--lp-wide);
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* タイトル */
+.feature-title-main {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 80px;
+  text-align: center;
+  color:#4a4540;
+}
+
+/* 3カラム */
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 各カード */
+.feature-item {
+  background: #ff6f61;
+  padding: 40px 64px 52px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.feature-item:not(:last-child) {
+  border-right: 2px solid rgba(255,255,255,0.35);
+}
+
+/* =========================
+   POINT 表記
+========================= */
+
+.feature-point {
+  margin-bottom: 24px;
+  line-height: 1;
+}
+
+.point-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  margin-bottom: 4px;
+  opacity:0.85;  
+  color: rgba(255,255,255,0.9);
+}
+
+.point-num {
+  display: block;
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+/* =========================
+   画像（主役だが出しゃばらない）
+========================= */
+
+.feature-image {
+  width: 115%;
+  height: auto;
+  display: block;
+
+  margin: 32px 0 32px;   /* POINT → 画像 → 見出しのリズム */
+  
+  border-radius: 0;      /* ← 角丸なし */
+  object-fit: cover;
+}
+
+/* =========================
+   Feature タイポ追加（h3 / 説明文）
+   ※既存デザインは変更しない
+========================= */
+
+/* h3 */
+.feature-title{
+  font-size:26px;          /* ← 以前より少し大きめ */
+  font-weight:700;
+  line-height:1.6;
+  margin:28px 0 18px;
+  color:#ffffff;
+}
+
+/* 説明文 */
+.feature-text{
+  font-size: 17px;
+  line-height:1.9;
+  text-align:left;         /* ← 左揃え */
+  max-width:420px;         /* ← 折り返し自然に */
+  margin:0 auto;
+  color:rgba(255,255,255,0.92);
+}
+
+/* =========================
+   Service（行＝3つの箱を同じ高さに）
+========================= */
+/* =========================
+   SERVICE ③ 最終レイアウト
+   （現在のHTML専用）
+========================= */
+
+.service{
+  padding:140px 0;
+  background:#fff;
+}
+
+.service-inner{
+  max-width:var(--lp-wide);
+  margin:0 auto;
+  padding:0 40px;
+}
+
+.service-list{
+  margin-top:80px;
+}
+
+
+/* =========================
+   1行レイアウト
+========================= */
+
+.service-item{
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:24px;
+  align-items:center;
+  padding:64px 0;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+
+
+/* =========================
+   左ラベル
+========================= */
+
+.service-visual{
+  display:flex;
+  align-items:center;
+}
+
+.service-label{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:#ff6f61;
+  color:#fff;
+
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:.06em;
+
+  width:220px;            /* ← 全ラベル統一サイズ */
+  height:160px;
+
+  box-sizing:border-box;
+}
+
+
+/* =========================
+   中央テキスト
+========================= */
+
+.service-content{
+  display:grid;
+  grid-template-columns:minmax(640px,1fr) auto;
+  align-items:center;
+
+}
+
+.service-content h3{
+  grid-column:1 / -1;
+
+  font-size:34px;
+  margin:0;
+  color:#3a3a38;
+}
+
+.service-row{
+  display:contents;   /* ← HTML構造そのまま横並び化 */
+}
+
+.service-row p{
+  font-size:18px;
+  line-height:1.9;
+  margin:0;
+  max-width:760px;    /* ← 説明文広げる */
+}
+
+
+/* =========================
+   CTA
+========================= */
+
+.service-cta{
+  display:inline-block;
+
+  background:#ff6f61;
+  color:#fff;
+
+  padding:16px 44px;   /* ← 横幅しっかり */
+  font-size:15px;
+  font-weight:700;
+
+  white-space:nowrap;
+  text-decoration:none;
+}
+
+
+.service-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:180px;
+  padding:18px 22px;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:0.04em;
+  color:#fff;
+  background:#ff6f61;
+  border-radius:2px;
+  text-decoration:none;
+  position:relative;
+  overflow:hidden;
+}
+
+/* キラーん */
+.service-cta::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform:skewX(-25deg);
+}
+
+.service-cta:hover::after{
+  left:120%;
+  transition:.6s ease;
+}
+
+/* =========================
+   Service セクション h2 修正
+========================= */
+
+.service .section-title{
+  text-align:center;      /* ← 中央配置に戻す */
+  font-size:48px;         /* ← LP全体とバランス取れるサイズ */
+  font-weight:800;
+  margin:0 auto 80px auto;
+  color:#3a3a38;
+}
+
+
+/* =========================
+   改善イメージ（背景塗り版）
+========================= */
+
+.result{
+  background:#f5f5f3;   /* ほぼ白寄り */
+}
+
+
+
+.result-inner{
+  max-width:var(--lp-wide);
+  margin:0 auto;
+  padding:64px;
+
+  background:#fff; /* ← 白背景削除 */
+ 
+}
+
+
+/* 上部中央テキストはそのまま */
+.result .section-title{
+  font-size:42px;
+  font-weight:800;
+  color:#3a3a38;
+  margin-bottom:24px;
+  text-align:center;
+}
+
+.result .text{
+  font-size:18px;
+  line-height:2;
+  color:#5a5f63;
+  margin:0 auto 72px;
+  text-align:center;
+  white-space:normal;   /* ← nowrap解除 */
+}
+
+/* =========================
+   横並びレイアウト
+========================= */
+
+.result-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:72px;
+}
+
+/* 左：グラフ */
+.result-graph{
+  flex:1.2;   /* 少し大きめ */
+  max-width:none;
+  margin:0;
+  transform:scale(.96);
+  opacity:.95;
+}
+
+.result-graph img{
+  width:100%;
+  height:auto;
+  display:block;
+  border: 1px solid #e9e9e6;
+}
+
+.result-side{
+  background:#fffefc;
+  padding:30px 32px;
+  position:relative;
+
+  box-shadow:
+    0 18px 26px rgba(0,0,0,.10),
+    0 2px 6px rgba(0,0,0,.05);
+  border: 1px solid #dcdcd8;
+
+  background-image:
+  repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 29px,
+    rgba(0,0,0,.045) 30px
+  );
+  z-index:2;
+  position:relative;
+  transform:translateY(-8px);
+}
+
+.side-text{
+  font-size:16px;
+  line-height:30px;
+  margin:0 0 30px;   /* ← 32pxじゃなく30px */
+  color:#4e5256; 
+}
+
+.side-title{
+  line-height:30px;
+  margin:0;          /* ← 余白リセット */
+  transform:rotate(-0.5deg);
+  letter-spacing:.05em;
+  font-size: 20px;
+  font-weight: 800;
+  transform:rotate(-0.6deg);
+  color:#3d4145;  
+}
+
+.side-title::before{
+  display:inline-block;
+  transform:rotate(-10deg);
+}
+
+
+.side-title::before{
+  content:"💡 ";
+  transform:scale(1.1) rotate(-10deg);
+  margin-right:6px;
+}
+
+/* =========================
+   Flow（主張プラス版）
+========================= */
+
+.flow{
+  padding:160px 0;
+  
+}
+
+.flow .inner{
+  max-width:var(--lp-narrow);
+  margin:0 auto;
+  padding:0 40px;
+}
+
+/* リスト */
+.flow-list{
+  list-style:none;
+  margin:70px 0 0;
+  padding:0;
+
+  position:relative;
+}
+
+
+
+/* 各ステップ */
+.flow-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:48px;
+
+  padding:30px 0;
+  border-bottom:1px solid #ececea;
+
+  background:none;
+  box-shadow:none;
+  border-radius:0;
+  min-width:110px;
+}
+
+/* =========================
+   Flow Number（主役版）
+========================= */
+
+.flow-number{
+  font-size:72px;
+  font-weight:800;
+  color:#ff6f61;
+  line-height:1;
+  min-width:90px;
+  letter-spacing:.04em;
+}
+
+
+
+/* コンテンツ */
+.flow-content strong{
+  font-size:30px;
+  font-weight:700;
+  color:#3a3a38;
+
+}
+
+
+.flow-content p{
+  font-size:16px;
+  line-height:2;
+  color:#6a6f73;
+}
+
+.flow .section-title{
+  text-align:center;
+  font-size:48px;   /* ← 少し大胆に */
+  margin-bottom:80px;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+.faq{
+  padding:160px 0;
+  background:#fff;
+}
+
+.faq .section-title{
+  text-align:center;
+  font-size:48px;
+  margin-bottom:80px;
+}
+
+.faq-list{
+  max-width:760px;
+  margin:0 auto;
+}
+
+.faq-list dt{
+  font-size:22px;
+  font-weight:700;
+  padding:26px 40px 26px 0;
+  border-bottom:1px solid #ececea;
+  cursor:pointer;
+  position:relative;
+}
+
+/* ＋アイコン */
+.faq-list dt::after{
+  content:"+";
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:30px;
+  font-weight:500;
+  color:#ff6f61;
+  transition:.3s;
+}
+
+/* 開いた時（JSでactive付与） */
+.faq-list dt.active::after{
+  content:"−";
+}
+
+
+.faq-list dd{
+  font-size:16px;
+  line-height:2;
+  color:#6a6f73;
+  padding:18px 0 32px;
+  border-bottom:1px solid #f0efec;
+  display:none;
+}
+
+
+/* =========================
+   CONTACT FORM（差し替え版 / 完全一致）
+   対象HTML：
+   section.cta > .inner > form.contact-form
+   .form-row / .form-label / .form-input
+   .form-input.form-options（チェック群）
+   .form-submit > button.cta-button
+========================= */
+
+.contact{
+  padding:140px 0;
+  background:#fff;
+}
+
+/* LP側のセクションが .cta なので、ここで幅固定 */
+.cta .inner{
+  max-width:var(--lp-narrow);
+  margin:0 auto;
+}
+
+/* 念のため：親の text-align:center などの影響をフォーム内だけ遮断 */
+.cta .inner .contact-form{
+  text-align:left;
+}
+
+/* --- フォーム本体 --- */
+.contact-form{
+  background:#fff;
+  border:1px solid #ececec;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+/* 行（テーブル風） */
+.form-row{
+  display:grid;
+  grid-template-columns:220px 1fr;
+  border-bottom:1px solid #f0f0f0;
+}
+
+.form-row:last-child{
+  border-bottom:none;
+}
+
+/* 左ラベル */
+.form-label{
+  background:#faf9f7;
+  padding:22px 20px;
+  font-size:14px;
+  font-weight:600;
+  color:#555;
+}
+
+/* 必須バッジ */
+.required{
+  background:#ff6f61;
+  color:#fff;
+  font-size:11px;
+  padding:3px 8px;
+  border-radius:20px;
+  margin-left:6px;
+  display:inline-block;
+  vertical-align:middle;
+}
+
+/* 右入力エリア（HTMLは .form-input を使っている） */
+.form-input{
+  padding:18px 22px;
+}
+
+/* 入力系 */
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  border:1px solid #e2e2e2;
+  border-radius:6px;
+  padding:12px 14px;
+  font-size:14px;
+  background:#fff;
+  box-sizing:border-box;
+}
+
+.contact-form textarea{
+  min-height:140px;
+  resize:vertical;
+}
+
+/* =========================
+   チェックボックス（ここが本命）
+   ・UA margin を確実にゼロ化
+   ・中央寄せやセル中央配置を全潰し
+========================= */
+
+/* チェック群のコンテナ（.form-input + .form-options の併用） */
+.form-input.form-options{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(240px, 1fr));
+  gap:14px 24px;
+
+  justify-items:start;
+  align-items:start;
+  text-align:left;
+}
+
+/* labelは横並び固定 */
+.form-input.form-options label{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+
+  width:100%;
+  margin:0;
+  padding:0;
+  text-align:left;
+  white-space:nowrap;
+  writing-mode:horizontal-tb;
+}
+
+/* ✅ UAの margin を確実に殺す（左右余白の原因） */
+.form-input.form-options input[type="checkbox"]{
+  margin:0;
+  padding:0;
+  width:auto;
+  transform:scale(1.1);
+  flex:0 0 auto;
+}
+
+/* =========================
+   送信ボタン（コーラル＋キラーン）
+========================= */
+
+.form-submit{
+  text-align:center;
+  margin-top:40px;
+}
+
+.cta-button{
+  position:relative;
+  background:#ff6f61;
+  color:#fff;
+  border:none;
+  padding:16px 48px;
+  border-radius:999px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  overflow:hidden;
+  transition:.2s;
+}
+
+/* キラーン */
+.cta-button::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.6),
+    transparent
+  );
+  transform:skewX(-25deg);
+}
+
+.cta-button:hover::after{
+  left:140%;
+  transition:.7s;
+}
+
+
+/* ===================================================
+   Analysis Doc（資料価値セクション）
+=================================================== */
+
+.analysis-doc{
+  padding:160px 0;
+  background:#ffffff;
+}
+
+.analysis-doc-inner{
+  max-width:var(--lp-wide);
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* タイトル */
+.analysis-doc-title{
+  font-size:48px;
+  font-weight:800;
+  margin-bottom:80px;
+  text-align:center;
+  color:#4a4540;
+}
+
+/* =========================
+   3カラム
+========================= */
+
+.analysis-doc-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;              /* ← 崩れ防止＆余白復活 */
+}
+
+/* =========================
+   カード
+========================= */
+
+.analysis-doc-item{
+  background:#ffffff;
+  padding:40px 48px 52px;
+  text-align:center;
+  color:#4a4540;
+
+  border:1px solid #efece7;
+  box-shadow:0 10px 28px rgba(0,0,0,0.04);
+
+  display:flex;          /* ← 高さ安定 */
+  flex-direction:column; /* ← 崩れ防止 */
+}
+
+/* =========================
+   DOCUMENT 表記
+========================= */
+
+.analysis-doc-point{
+  margin-bottom:36px;
+  margin-top:6px;
+  line-height:1;
+}
+
+.doc-label{
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:0.22em;
+  margin-bottom:4px;
+  color:#ff6f61;
+  opacity:0.9;
+}
+
+.doc-num{
+  display:block;
+  font-size:60px;
+  font-weight:700;
+  line-height:0.9;
+  color:#ff6f61;
+}
+
+/* =========================
+   h3
+========================= */
+
+.analysis-doc-h3{
+  font-size:26px;
+  font-weight:700;
+  line-height:1.6;
+  margin:2px 0 18px;
+  color:#4a4540;
+}
+
+/* =========================
+   説明文
+========================= */
+
+.analysis-doc-text{
+  font-size:17px;
+  line-height:1.9;
+  text-align:left;
+
+  max-width:none;   /* ← ここ重要 */
+  margin:0;         /* ← auto消す */
+
+  color:#5b5752;
+}
+
+/* =========================
+   CTA
+========================= */
+
+.analysis-doc-cta{
+  margin-top:88px;
+  text-align:center;
+}
+
+.analysis-doc-button{
+  display:inline-block;
+  padding:18px 48px;
+  font-size:20px;
+  font-weight:700;
+  text-decoration:none;
+  color:#ffffff;
+  background:#ff6f61;
+  border-radius:999px;   /* ← LP統一 */
+  transition:0.3s;
+}
+
+.analysis-doc-button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+
